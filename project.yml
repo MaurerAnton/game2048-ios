@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: Game2048
+options:
+  bundleIdPrefix: com.maureranton
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_TESTABILITY: YES
+    GENERATE_INFOPLIST_FILE: NO
+targets:
+  Game2048Core:
+    type: library.static
+    platform: iOS
+    sources:
+      - path: Sources/Game2048Core
+    settings:
+      base:
+        PRODUCT_MODULE_NAME: Game2048Core
+        DEFINES_MODULE: YES
+
+  Game2048:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/Game2048App
+      - path: Resources
+        optional: true
+    dependencies:
+      - target: Game2048Core
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: 2048 Open Fun
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UIFileSharingEnabled: true
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: 2048 Open Fun Game JSON
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.json
+              - public.plain-text
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.andstatus.game2048.json
+            UTTypeDescription: 2048 Open Fun Game Record
+            UTTypeConformsTo:
+              - public.json
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - json
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.game2048
+        PRODUCT_NAME: Game2048
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+
+  Game2048Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/Game2048Tests
+        excludes:
+          - Resources/game1.json
+      - path: Tests/Game2048Tests/Resources/game1.json
+        buildPhase: resources
+    dependencies:
+      - target: Game2048Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.game2048.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  Game2048UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests/Game2048UITests
+    dependencies:
+      - target: Game2048
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.maureranton.game2048.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Game2048
+
+schemes:
+  Game2048:
+    build:
+      targets:
+        Game2048Core: all
+        Game2048: all
+        Game2048Tests: [test]
+        Game2048UITests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - name: Game2048Tests
+        - name: Game2048UITests

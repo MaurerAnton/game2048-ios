@@ -1,0 +1,35 @@
+2048 Open Fun for iOS
+Copyright (c) 2026 Anton Maurer
+
+This iOS application is a native Swift and SwiftUI port of:
+
+  2048 Open Fun Game (andstatus/game2048)
+  Upstream repository: https://github.com/andstatus/game2048
+  Upstream commit SHA: 572e317 (572e3173c7624c23555015e4bd733ea89ebe2c31)
+  Original Author / Copyright: Yuri Volkov (yvolk) and contributors
+  Original License: Apache License, Version 2.0
+
+Upstream Apache License, Version 2.0 Attribution Notice:
+
+  Copyright 2020-2026 Yuri Volkov (yvolk) and game2048 contributors
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+
+Modified Work Notice (AGPL-3.0-only):
+  This iOS port is a modified and independently rewritten native Swift/SwiftUI
+  adaptation of 2048 Open Fun Game, incorporating its core game rules, AI
+  algorithms, move-by-move ply log format, multi-page storage format, bookmarks,
+  watch/replay mode, retries counter, board sizes, and visual themes.
+  In accordance with Section 5(b) of the Apache License 2.0, all modified files
+  carry notices describing the changes as a Swift/SwiftUI port.
+  This iOS port is distributed under the GNU Affero General Public License
+  v3.0 only (AGPL-3.0-only). See LICENSE for the complete license text.
