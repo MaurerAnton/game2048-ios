@@ -95,7 +95,9 @@ struct GameMenuSheet: View {
     let onPickFile: () -> Void
 
     private var showAiAlgorithmItem: Bool {
-        viewModel.gameModeSnapshot.isPlaying && viewModel.gameModeSnapshot.aiEnabled
+        let mode = viewModel.gameModeSnapshot.modeEnum
+        let isPlaying = (mode == .play || mode == .aiPlay)
+        return isPlaying && viewModel.gameModeSnapshot.aiEnabled
     }
 
     var body: some View {

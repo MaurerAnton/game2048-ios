@@ -34,7 +34,17 @@ struct GameBoardView: View {
 
     private var moveDuration: Double {
         let layout = ViewDataLayout(viewWidth: boardSide * 2, viewHeight: boardSide * 2, boardSize: boardSize)
-        let rawMs = Double(viewModel.gameModeSnapshot.moveMs)
+        let absSpeed = abs(viewModel.gameModeSnapshot.speed)
+        let rawMoveMs: Int
+        switch absSpeed {
+        case ...1: rawMoveMs = 150
+        case 2: rawMoveMs = 75
+        case 3: rawMoveMs = 37
+        case 4: rawMoveMs = 18
+        case 5: rawMoveMs = 9
+        default: rawMoveMs = 1
+        }
+        let rawMs = Double(rawMoveMs)
         let ms = layout.moveDurationMs(
             from: Square(x: 0, y: 0),
             to: Square(x: 1, y: 0),
