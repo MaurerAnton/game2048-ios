@@ -12,6 +12,9 @@ struct MainGameScreen: View {
     let theme: GameTheme
 
     @State private var showingDocumentPicker = false
+    @State private var pendingDocumentPicker = false
+    @State private var presentedSharePayload: SharePayload?
+    @State private var isAppSheetPresented = false
     @State private var showingPasteLoadAlert = false
     @State private var pasteLoadText = ""
 
@@ -27,32 +30,62 @@ struct MainGameScreen: View {
             }
         }
         .background(theme.stageBackground.ignoresSafeArea())
-        .sheet(item: sheetBinding) { sheet in
+        .sheet(item: sheetBinding, onDismiss: {
+            isAppSheetPresented = false
+            presentPendingModalIfNeeded()
+        }) { sheet in
             sheetContent(sheet)
-        }
-        .sheet(item: $viewModel.shareDocumentPayload) { payload in
-            ActivityShareSheet(items: [payload.content])
-        }
-        .sheet(isPresented: $showingDocumentPicker) {
-            GameDocumentPicker(
-                onLoadText: { text in
-                    showingDocumentPicker = false
-                    _ = viewModel.loadSharedJson(text: text)
-                },
-                onCancel: {
-                    showingDocumentPicker = false
+                .onAppear {
+                    isAppSheetPresented = true
                 }
-            )
+        }
+        .background(
+            Color.clear
+                .sheet(item: $presentedSharePayload, onDismiss: {
+                    viewModel.shareDocumentPayload = nil
+                }) { payload in
+                    ActivityShareSheet(items: [payload.content])
+                }
+        )
+        .background(
+            Color.clear
+                .sheet(isPresented: $showingDocumentPicker) {
+                    GameDocumentPicker(
+                        onLoadText: { text in
+                            showingDocumentPicker = false
+                            viewModel.onLoadClick(payload: text)
+                        },
+                        onCancel: {
+                            showingDocumentPicker = false
+                        }
+                    )
+                }
+        )
+        .onChange(of: viewModel.shareDocumentPayload) { payload in
+            if payload != nil && !isAppSheetPresented {
+                presentPendingModalIfNeeded()
+            }
         }
         .alert("Load Game JSON", isPresented: $showingPasteLoadAlert) {
             TextField("Paste game JSON", text: $pasteLoadText)
             Button("Load") {
-                _ = viewModel.loadSharedJson(text: pasteLoadText)
+                let text = pasteLoadText
                 pasteLoadText = ""
+                viewModel.onLoadClick(payload: text)
             }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Choose a .game2048.json file or paste JSON content.")
+        }
+    }
+
+    private func presentPendingModalIfNeeded() {
+        guard !isAppSheetPresented, viewModel.activeSheet == .none else { return }
+        if pendingDocumentPicker {
+            pendingDocumentPicker = false
+            showingDocumentPicker = true
+        } else if let payload = viewModel.shareDocumentPayload {
+            presentedSharePayload = payload
         }
     }
 
@@ -74,7 +107,8 @@ struct MainGameScreen: View {
         switch sheet {
         case .gameMenu:
             GameMenuSheet(viewModel: viewModel, theme: theme) {
-                showingDocumentPicker = true
+                pendingDocumentPicker = true
+                viewModel.dismissSheetAndShowMain()
             }
         case .bookmarks:
             BookmarksSheet(viewModel: viewModel, theme: theme)

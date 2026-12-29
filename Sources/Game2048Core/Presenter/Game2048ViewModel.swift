@@ -415,6 +415,8 @@ public final class Game2048ViewModel: ObservableObject {
     }
 
     public func onTryAgainClick() {
+        activeSheet = .none
+        syncUI()
         afterStop {
             self.pauseGame()
             await self.performPresent {
@@ -424,6 +426,8 @@ public final class Game2048ViewModel: ObservableObject {
     }
 
     public func onDeleteGameClick() {
+        activeSheet = .none
+        syncUI()
         afterStop {
             self.model.history.deleteCurrent()
             if self.model.history.currentGame.isEmpty {
@@ -568,6 +572,8 @@ public final class Game2048ViewModel: ObservableObject {
     }
 
     public func onShareClick() {
+        activeSheet = .none
+        syncUI()
         afterStop {
             let game = self.model.history.currentGame
             let text = game.load().toSharedJsonText()
@@ -579,6 +585,8 @@ public final class Game2048ViewModel: ObservableObject {
     }
 
     public func onLoadClick(payload: String) {
+        activeSheet = .none
+        syncUI()
         afterStop {
             _ = self.model.tryAgain()
             await self.performPresent {

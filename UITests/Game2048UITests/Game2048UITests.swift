@@ -166,6 +166,17 @@ final class Game2048UITests: XCTestCase {
         let aiStop = app.buttons["appbar.aiStop"]
         XCTAssertTrue(aiStop.waitForExistence(timeout: 6), "AI play should show Stop AI button")
         aiStop.tap()
+
+        // Reopen menu -> tap Try Again -> verify menu sheet dismisses back to main game screen
+        XCTAssertTrue(menuBtn.waitForExistence(timeout: 5))
+        menuBtn.tap()
+        let tryAgainBtn = app.buttons["menu.tryAgain"]
+        XCTAssertTrue(tryAgainBtn.waitForExistence(timeout: 5))
+        tryAgainBtn.tap()
+        let dismissed = NSPredicate(format: "exists == false")
+        expectation(for: dismissed, evaluatedWith: tryAgainBtn, handler: nil)
+        waitForExpectations(timeout: 5)
+        XCTAssertTrue(app.buttons["appbar.gameMenu"].exists)
     }
 
     func testBookmarksAndRecentGamesSheets() throws {

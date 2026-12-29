@@ -209,4 +209,41 @@ final class SettingsThemeAndLayoutTests: XCTestCase {
         XCTAssertEqual(ShortRecord.sharedJsonToId(json: rec.toSharedJson(), defaultId: 1), 9)
         XCTAssertEqual(ShortRecord.sharedJsonToId(json: "not-json", defaultId: 77), 77)
     }
+
+    @MainActor
+    func testGameMenuActionsDismissActiveSheetAndPrepareShareAndLoad() async {
+        let ctx = GameContext(storage: InMemoryStorage(), settings: .default)
+        let vm = Game2048ViewModel(context: ctx)
+
+        // Try Again from gameMenu must immediately dismiss the sheet
+        vm.onGameMenuClick()
+        XCTAssertEqual(vm.activeSheet, .gameMenu)
+        vm.onTryAgainClick()
+        XCTAssertEqual(vm.activeSheet, .none)
+        try? await Task.sleep(nanoseconds: 80_000_000)
+
+        // Share from gameMenu must dismiss sheet and populate shareDocumentPayload
+        vm.onGameMenuClick()
+        XCTAssertEqual(vm.activeSheet, .gameMenu)
+        vm.onShareClick()
+        XCTAssertEqual(vm.activeSheet, .none)
+        try? await Task.sleep(nanoseconds: 80_000_000)
+        XCTAssertNotNil(vm.shareDocumentPayload)
+        let exportedJson = vm.shareDocumentPayload?.content ?? ""
+        XCTAssertFalse(exportedJson.isEmpty)
+
+        // Load from gameMenu must dismiss sheet and load exported JSON cleanly
+        vm.onGameMenuClick()
+        XCTAssertEqual(vm.activeSheet, .gameMenu)
+        vm.onLoadClick(payload: exportedJson)
+        XCTAssertEqual(vm.activeSheet, .none)
+        try? await Task.sleep(nanoseconds: 80_000_000)
+
+        // Delete from gameMenu must dismiss sheet
+        vm.onGameMenuClick()
+        XCTAssertEqual(vm.activeSheet, .gameMenu)
+        vm.onDeleteGameClick()
+        XCTAssertEqual(vm.activeSheet, .none)
+        try? await Task.sleep(nanoseconds: 80_000_000)
+    }
 }
