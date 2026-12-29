@@ -84,12 +84,10 @@ public final class GamePlies {
 
     @discardableResult
     public func load() -> GamePlies {
-        if let reader = reader {
-            if reader.isEmpty {
-                _ = lastPage.load()
-            } else {
-                loadSharedPliesIfNeeded()
-            }
+        if let reader = reader, !reader.isEmpty {
+            loadSharedPliesIfNeeded()
+        } else {
+            _ = lastPage.load()
         }
         return self
     }
@@ -227,9 +225,8 @@ public final class GamePlies {
             let loadedPages = array.enumerated().map { index, header in
                 PliesPage.fromId(shortRecord: shortRecord, pageNumberIn: index + 1, jsonHeader: header)
             }
-            if !loadedPages.isEmpty && loadedPages[0].count > 0 {
-                return GamePlies(shortRecord: shortRecord, pages: loadedPages).load()
-            }
+            let effectivePages = (!loadedPages.isEmpty && loadedPages[0].count > 0) ? loadedPages : []
+            return GamePlies(shortRecord: shortRecord, pages: effectivePages).load()
         }
 
         if let recordJson = ctx.storage.getOrNull(shortRecord.keyGameRecord) {

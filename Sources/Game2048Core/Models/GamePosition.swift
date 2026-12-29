@@ -121,9 +121,9 @@ public final class GamePosition {
         var square: Square? = board.firstSquareToIterate(direction: direction)
 
         while let currentSquare = square {
-            if let found = nextPlacedPieceInThe(square: currentSquare, direction: direction) {
-                working[currentSquare] = nil
-                let next = nextPlacedPieceInThe(square: found.square, direction: direction)
+            if let found = working.nextPlacedPieceInThe(square: currentSquare, direction: direction) {
+                working[found.square] = nil
+                let next = working.nextPlacedPieceInThe(square: found.square, direction: direction)
                 if let next = next, found.piece == next.piece {
                     // Merge equal blocks
                     let merged = found.piece.next()

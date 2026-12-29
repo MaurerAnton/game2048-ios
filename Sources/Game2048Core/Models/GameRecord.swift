@@ -91,6 +91,7 @@ public final class GameRecord {
         guard let short = ShortRecord.fromSharedJson(context: context, reader: reader, newId: newId) else {
             return nil
         }
+        reader.unRead()
         let plies = GamePlies.fromSharedJson(shortRecord: short, reader: reader)
         return GameRecord(shortRecord: short, gamePlies: plies)
     }
