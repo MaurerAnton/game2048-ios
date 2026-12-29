@@ -123,7 +123,7 @@ public final class BoardViews {
 
             case .one(let first, let destination):
                 let destPiece = PlacedPiece(piece: first.piece, square: destination)
-                if let block = findBlock(placedPiece: destPiece) {
+                if findBlock(placedPiece: destPiece) != nil {
                     moveBlock(from: destPiece, to: first.square)
                 } else if let fallback = blocks.first(where: { $0.piece == first.piece }) {
                     removeBlock(fallback)

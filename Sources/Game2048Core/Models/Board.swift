@@ -15,7 +15,7 @@ public final class Board {
     public var height: Int { boardSize.height }
     public var size: Int { boardSize.size }
     public let array: [Square]
-    public let emptyPosition: PlyAndPosition
+    public lazy var emptyPosition: PlyAndPosition = PlyAndPosition(ply: Ply.emptyPly, position: GamePosition(board: self))
 
     public init(settings: Settings, boardSize: BoardSizeEnum) {
         self.settings = settings
@@ -30,7 +30,6 @@ public final class Board {
             squares.append(sq)
         }
         self.array = squares
-        self.emptyPosition = PlyAndPosition(ply: Ply.emptyPly, position: GamePosition(board: self))
 
         // Precompute nextToIterate and nextInDirections links exactly as upstream Board.kt.
         for square in self.array {
