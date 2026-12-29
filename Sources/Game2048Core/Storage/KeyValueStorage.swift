@@ -8,6 +8,7 @@ import Foundation
 public protocol KeyValueStorage: AnyObject {
     func getOrNull(_ key: String) -> String?
     func set(_ key: String, value: String)
+    @discardableResult
     func remove(_ key: String) -> Bool
     func allKeys() -> [String]
     func flush()

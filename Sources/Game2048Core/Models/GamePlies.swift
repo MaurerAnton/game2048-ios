@@ -181,7 +181,7 @@ public final class GamePlies {
         }
         let headers = pagesToSave.map { $0.toHeaderMap() }
         if let json = PliesPageData.jsonString(from: headers) {
-            shortRecord.context.storage.set(Self.keyHead(shortRecord.id), json)
+            shortRecord.context.storage.set(Self.keyHead(shortRecord.id), value: json)
         }
     }
 

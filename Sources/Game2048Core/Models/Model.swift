@@ -62,7 +62,7 @@ public final class Model {
     public func tryAgain() -> [Ply] {
         let newGame = history.openNewGame()
         let startPos = newGame.shortRecord.finalPosition
-        return composerPly(position: startPos, isRedo: false) + Ply.delay() + randomComputerMove()
+        return composerPly(position: startPos, isRedo: false) + [Ply.delay()] + randomComputerMove()
     }
 
     @discardableResult

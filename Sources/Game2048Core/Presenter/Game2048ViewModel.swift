@@ -528,7 +528,7 @@ public final class Game2048ViewModel: ObservableObject {
     public func onToStartClick() {
         afterStop {
             await self.performPresent {
-                self.model.undoToStart() + Ply.delay() + self.model.redo()
+                self.model.undoToStart() + [Ply.delay()] + self.model.redo()
             }
         }
     }
@@ -617,7 +617,7 @@ public final class Game2048ViewModel: ObservableObject {
 
     private func performUndoSequence() async {
         await executePresent({
-            self.model.undo() + Ply.delay() + self.model.undo() + Ply.delay()
+            self.model.undo() + [Ply.delay()] + self.model.undo() + [Ply.delay()]
         }, animatePly: { ply in
             self.boardViews.applyReversed(ply: ply)
         }, reversed: true)
@@ -625,7 +625,7 @@ public final class Game2048ViewModel: ObservableObject {
 
     private func performRedoSequence() async {
         await executePresent({
-            self.model.redo() + Ply.delay() + self.model.redo() + Ply.delay()
+            self.model.redo() + [Ply.delay()] + self.model.redo() + [Ply.delay()]
         }, animatePly: { ply in
             self.boardViews.applyForward(ply: ply)
         }, reversed: false)

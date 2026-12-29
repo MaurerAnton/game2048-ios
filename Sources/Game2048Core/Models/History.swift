@@ -69,7 +69,7 @@ public final class History {
     public func openNewGame() -> GameRecord {
         let id = idForNewGame()
         let game = GameRecord.newEmpty(context: context, id: id).load()
-        guard let opened = openGameRecord(game: game, id: id) else {
+        guard let opened = openGameRecord(gameIn: game, id: id) else {
             fatalError("Failed to open new game")
         }
         return opened
@@ -82,7 +82,7 @@ public final class History {
         guard let game = GameRecord.fromId(context: context, id: id) else {
             return nil
         }
-        return openGameRecord(game: game, id: id)
+        return openGameRecord(gameIn: game, id: id)
     }
 
     public func openGameRecord(gameIn: GameRecord?, id: Int) -> GameRecord? {
@@ -91,7 +91,7 @@ public final class History {
             game.id = id
         }
         currentGame = game
-        context.storage.set(Settings.keyCurrentGameId, game.id)
+        context.storage.set(Settings.keyCurrentGameId, value: String(game.id))
         bestScoreStored = context.storage.getInt(game.boardSize.keyBest, defaultValue: 0)
         saveBestScore(game: game)
         gameMode.modeEnum = game.shortRecord.finalPosition.noMoreMoves() ? .watch : .play
@@ -99,19 +99,19 @@ public final class History {
     }
 
     public func saveCurrent() {
-        context.storage.set(keyGameMode, gameMode.modeEnum.id)
+        context.storage.set(keyGameMode, value: gameMode.modeEnum.id)
         let game = currentGame
         guard game.canBeSaved else { return }
         saveBestScore(game: game)
         game.save()
-        context.storage.set(Settings.keyCurrentGameId, game.id)
+        context.storage.set(Settings.keyCurrentGameId, value: String(game.id))
         loadRecentGames()
     }
 
     private func saveBestScore(game: GameRecord) {
         let score = game.score
         if bestScoreStored < score {
-            context.storage.set(game.boardSize.keyBest, score)
+            context.storage.set(game.boardSize.keyBest, value: String(score))
             bestScoreStored = score
         }
     }

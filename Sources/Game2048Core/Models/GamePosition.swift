@@ -176,7 +176,7 @@ public final class GamePosition {
     private func nextPlacedPieceInThe(square: Square, direction: Direction) -> PlacedPiece? {
         var current: Square? = square
         while let sq = current {
-            if let piece = get(square: sq) {
+            if let piece = self[sq] {
                 return PlacedPiece(piece: piece, square: sq)
             }
             current = sq.nextInThe(direction: direction)
@@ -284,7 +284,7 @@ public final class GamePosition {
     private func squareHasMove(piece: Piece, at square: Square) -> Bool {
         Direction.allCases.contains { dir in
             guard let neighbor = square.nextInThe(direction: dir) else { return false }
-            if let neighborPiece = get(square: neighbor) {
+            if let neighborPiece = self[neighbor] {
                 return neighborPiece == piece
             }
             return true

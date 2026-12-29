@@ -57,7 +57,7 @@ public final class ShortRecord {
 
     public func save() {
         if isStub { return }
-        context.storage.set(keyGameRecord, toSharedJson())
+        context.storage.set(keyGameRecord, value: toSharedJson())
     }
 
     public func toSharedJson() -> String {
@@ -66,11 +66,11 @@ public final class ShortRecord {
 
     public func toMap() -> [String: Any] {
         [
-            keyNote: note,
-            keyStart: GamePosition.iso8601Formatter.string(from: start),
-            keyFinalPosition: finalPosition.toMap(),
-            keyBookmarks: bookmarks.map { $0.toMap() },
-            keyId: id,
+            Self.keyNote: note,
+            Self.keyStart: GamePosition.iso8601Formatter.string(from: start),
+            Self.keyFinalPosition: finalPosition.toMap(),
+            Self.keyBookmarks: bookmarks.map { $0.toMap() },
+            Self.keyId: id,
             "type": "org.andstatus.game2048:GameRecord:2"
         ]
     }

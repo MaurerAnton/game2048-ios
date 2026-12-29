@@ -86,7 +86,7 @@ public final class PliesPageData {
         if plies.isEmpty {
             context.storage.remove(storageKey)
         } else {
-            context.storage.set(storageKey, Self.toJson(plies: plies))
+            context.storage.set(storageKey, value: Self.toJson(plies: plies))
         }
         cacheLocked(key, plies: plies)
         lock.unlock()
