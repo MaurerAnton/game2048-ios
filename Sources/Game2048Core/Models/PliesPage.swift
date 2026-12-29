@@ -132,7 +132,7 @@ public final class PliesPageData {
 
     internal static func jsonString(from object: Any) -> String? {
         guard JSONSerialization.isValidJSONObject(object),
-              let data = try? JSONSerialization.data(withJSONObject: object, options: []),
+              let data = try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]),
               let str = String(data: data, encoding: .utf8) else {
             return nil
         }

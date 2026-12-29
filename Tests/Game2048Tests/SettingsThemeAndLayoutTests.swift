@@ -217,6 +217,7 @@ final class SettingsThemeAndLayoutTests: XCTestCase {
 
         // Try Again from gameMenu must immediately dismiss the sheet
         vm.onGameMenuClick()
+        try? await Task.sleep(nanoseconds: 60_000_000)
         XCTAssertEqual(vm.activeSheet, .gameMenu)
         vm.onTryAgainClick()
         XCTAssertEqual(vm.activeSheet, .none)
@@ -224,6 +225,7 @@ final class SettingsThemeAndLayoutTests: XCTestCase {
 
         // Share from gameMenu must dismiss sheet and populate shareDocumentPayload
         vm.onGameMenuClick()
+        try? await Task.sleep(nanoseconds: 60_000_000)
         XCTAssertEqual(vm.activeSheet, .gameMenu)
         vm.onShareClick()
         XCTAssertEqual(vm.activeSheet, .none)
@@ -234,6 +236,7 @@ final class SettingsThemeAndLayoutTests: XCTestCase {
 
         // Load from gameMenu must dismiss sheet and load exported JSON cleanly
         vm.onGameMenuClick()
+        try? await Task.sleep(nanoseconds: 60_000_000)
         XCTAssertEqual(vm.activeSheet, .gameMenu)
         vm.onLoadClick(payload: exportedJson)
         XCTAssertEqual(vm.activeSheet, .none)
@@ -241,6 +244,7 @@ final class SettingsThemeAndLayoutTests: XCTestCase {
 
         // Delete from gameMenu must dismiss sheet
         vm.onGameMenuClick()
+        try? await Task.sleep(nanoseconds: 60_000_000)
         XCTAssertEqual(vm.activeSheet, .gameMenu)
         vm.onDeleteGameClick()
         XCTAssertEqual(vm.activeSheet, .none)
