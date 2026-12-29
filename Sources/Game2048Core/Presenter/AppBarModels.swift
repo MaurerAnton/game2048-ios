@@ -5,33 +5,60 @@
 import Foundation
 
 /// App bar action buttons ported from `AppBarButtonsEnum.kt`.
-public enum AppBarButtonsEnum: String, CaseIterable, Equatable, Hashable, Sendable {
-    case appLogo = ""
-    case aiOff = "no_magic"
-    case aiOn = "magic"
-    case tryAgain = "try_again"
-    case gameMenu = "menu"
-    case play = "play"
-    case bookmark = "bookmark_border"
-    case bookmarked = "bookmark"
-    case bookmarkPlaceholder = ""
-    case pause = "pause"
-    case aiStop = "stop_magic"
-    case aiStart = "magic_play"
-    case aiForward = "forward"
-    case undo = "undo"
-    case redo = "redo"
-    case redoPlaceholder = ""
-    case watch = "watch"
-    case toStart = "skip_previous"
-    case backwards = "backwards"
-    case stop = "stop"
-    case stopPlaceholder = ""
-    case forward = "forward"
-    case forwardPlaceholder = ""
-    case toCurrent = "skip_next"
+public enum AppBarButtonsEnum: Int, CaseIterable, Equatable, Hashable, Sendable {
+    case appLogo
+    case aiOff
+    case aiOn
+    case tryAgain
+    case gameMenu
+    case play
+    case bookmark
+    case bookmarked
+    case bookmarkPlaceholder
+    case pause
+    case aiStop
+    case aiStart
+    case aiForward
+    case undo
+    case redo
+    case redoPlaceholder
+    case watch
+    case toStart
+    case backwards
+    case stop
+    case stopPlaceholder
+    case forward
+    case forwardPlaceholder
+    case toCurrent
 
-    public var icon: String { rawValue }
+    public var icon: String {
+        switch self {
+        case .appLogo: return ""
+        case .aiOff: return "no_magic"
+        case .aiOn: return "magic"
+        case .tryAgain: return "try_again"
+        case .gameMenu: return "menu"
+        case .play: return "play"
+        case .bookmark: return "bookmark_border"
+        case .bookmarked: return "bookmark"
+        case .bookmarkPlaceholder: return ""
+        case .pause: return "pause"
+        case .aiStop: return "stop_magic"
+        case .aiStart: return "magic_play"
+        case .aiForward: return "forward"
+        case .undo: return "undo"
+        case .redo: return "redo"
+        case .redoPlaceholder: return ""
+        case .watch: return "watch"
+        case .toStart: return "skip_previous"
+        case .backwards: return "backwards"
+        case .stop: return "stop"
+        case .stopPlaceholder: return ""
+        case .forward: return "forward"
+        case .forwardPlaceholder: return ""
+        case .toCurrent: return "skip_next"
+        }
+    }
     public var row: Int {
         switch self {
         case .appLogo, .aiOff, .aiOn, .tryAgain, .gameMenu, .play, .watch:

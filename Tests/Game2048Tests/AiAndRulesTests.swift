@@ -114,7 +114,7 @@ final class AiAndRulesTests: XCTestCase {
         for dir in PlyEnum.userPlies {
             XCTAssertTrue(pos.userPly(plyEnum: dir).ply.isEmpty)
         }
-        let moved = pos.computerPly(placedPiece: PlacedPiece(piece: .n4, square: board.toSquare(x: 0, y: 0)))
+        let moved = pos.computerPly(placedPiece: PlacedPiece(piece: .n8, square: board.toSquare(x: 0, y: 0)))
         XCTAssertTrue(moved.ply.isNotEmpty)
         XCTAssertTrue(moved.position.noMoreMoves())
     }

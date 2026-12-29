@@ -107,4 +107,26 @@ public enum PieceMove: Equatable {
             return nil
         }
     }
+
+    public static func == (lhs: PieceMove, rhs: PieceMove) -> Bool {
+        switch (lhs, rhs) {
+        case (.one(let a1, let a2), .one(let b1, let b2)):
+            return a1 == b1 && a2 == b2
+        case (.merge(let a1, let a2, let a3), .merge(let b1, let b2, let b3)):
+            return a1 == b1 && a2 == b2 && a3 == b3
+        case (.place(let a1), .place(let b1)):
+            return a1 == b1
+        case (.load(let aPos), .load(let bPos)):
+            return aPos === bPos || (
+                aPos.plyNumber == bPos.plyNumber &&
+                aPos.score == bPos.score &&
+                aPos.pieces == bPos.pieces &&
+                aPos.retries == bPos.retries
+            )
+        case (.delay(let a), .delay(let b)):
+            return a == b
+        default:
+            return false
+        }
+    }
 }

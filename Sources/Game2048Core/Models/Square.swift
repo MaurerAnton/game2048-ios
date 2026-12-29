@@ -5,7 +5,7 @@
 import Foundation
 
 /// Square coordinate and precomputed iteration links within a `Board`.
-public final class Square: Equatable, Hashable {
+public final class Square: Equatable, Hashable, @unchecked Sendable {
     public let x: Int
     public let y: Int
     public var ind: Int

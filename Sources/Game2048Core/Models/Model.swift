@@ -45,7 +45,7 @@ public final class Model {
 
     @discardableResult
     public func composerPly(position: GamePosition, isRedo: Bool = false) -> [Ply] {
-        gamePosition.composerPly(position: position, isRedo: isRedo).update(isRedo: isRedo)
+        update(gamePosition.composerPly(position: position, isRedo: isRedo), isRedo: isRedo)
     }
 
     public func createBookmark() {
@@ -90,7 +90,7 @@ public final class Model {
     @discardableResult
     public func undo() -> [Ply] {
         guard let ply = history.undo() else { return [] }
-        return gamePosition.playReversed(ply: ply).update(isRedo: true)
+        return update(gamePosition.playReversed(ply: ply), isRedo: true)
     }
 
     @discardableResult
@@ -106,7 +106,7 @@ public final class Model {
     @discardableResult
     public func redo() -> [Ply] {
         guard let ply = history.redo() else { return [] }
-        return gamePosition.play(ply: ply, isRedo: true).update(isRedo: true)
+        return update(gamePosition.play(ply: ply, isRedo: true), isRedo: true)
     }
 
     @discardableResult
@@ -125,29 +125,29 @@ public final class Model {
         } else {
             result = gamePosition.randomComputerPly()
         }
-        return result.update(isRedo: false)
+        return update(result, isRedo: false)
     }
 
     @discardableResult
     public func computerMove(placedPiece: PlacedPiece) -> [Ply] {
-        gamePosition.computerPly(placedPiece: placedPiece).update(isRedo: false)
+        update(gamePosition.computerPly(placedPiece: placedPiece), isRedo: false)
     }
 
     @discardableResult
     public func userMove(plyEnum: PlyEnum) -> [Ply] {
-        gamePosition.userPly(plyEnum: plyEnum, prevAttempt: history.plyToRedo).update(isRedo: false)
+        update(gamePosition.userPly(plyEnum: plyEnum, prevAttempt: history.plyToRedo), isRedo: false)
     }
 
-    private func PlyAndPosition.update(isRedo: Bool = false) -> [Ply] {
-        if ply.isEmpty { return [] }
+    private func update(_ result: PlyAndPosition, isRedo: Bool = false) -> [Ply] {
+        if result.ply.isEmpty { return [] }
         if !isRedo {
-            history.add(position: self)
+            history.add(position: result)
         }
         if gameMode.isPlaying {
             gameClock.start()
         }
-        gamePosition = self.position
-        return [ply]
+        gamePosition = result.position
+        return [result.ply]
     }
 
     public func noMoreMoves() -> Bool {
