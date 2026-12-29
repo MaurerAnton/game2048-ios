@@ -136,20 +136,8 @@ public final class BoardViews {
                 } else {
                     blocks.removeAll { $0.square == merged.square }
                 }
-                _ = addBlock(placedPiece: PlacedPiece(piece: second.piece, square: merged.square))
-                _ = addBlock(placedPiece: PlacedPiece(piece: first.piece, square: merged.square))
-                if let secondBlock = findBlock(placedPiece: PlacedPiece(piece: second.piece, square: merged.square)) {
-                    moveBlock(
-                        from: PlacedPiece(piece: secondBlock.piece, square: secondBlock.square),
-                        to: second.square
-                    )
-                }
-                if let firstBlock = findBlock(placedPiece: PlacedPiece(piece: first.piece, square: merged.square)) {
-                    moveBlock(
-                        from: PlacedPiece(piece: firstBlock.piece, square: firstBlock.square),
-                        to: first.square
-                    )
-                }
+                _ = addBlock(placedPiece: second)
+                _ = addBlock(placedPiece: first)
 
             case .delay:
                 break

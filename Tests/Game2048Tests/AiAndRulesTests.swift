@@ -45,13 +45,15 @@ final class AiAndRulesTests: XCTestCase {
         let ctx = GameContext(storage: InMemoryStorage(), settings: settings)
         let board = ctx.settings.defaultBoard
         let pos = GamePosition(board: board)
-        pos[board.toSquare(x: 3, y: 0)] = .n2
-        pos[board.toSquare(x: 2, y: 0)] = .n2
-        pos[board.toSquare(x: 1, y: 0)] = .n2
+        // Row [2, 2, 4, nil] moving left: 2+2 -> 4, then resulting 4 immediately merges with 4 -> 8
         pos[board.toSquare(x: 0, y: 0)] = .n2
+        pos[board.toSquare(x: 1, y: 0)] = .n2
+        pos[board.toSquare(x: 2, y: 0)] = .n4
 
         let moved = pos.userPly(plyEnum: .left)
         XCTAssertEqual(moved.position[board.toSquare(x: 0, y: 0)], .n8)
+        XCTAssertNil(moved.position[board.toSquare(x: 1, y: 0)])
+        XCTAssertEqual(moved.position.score, 12)
     }
 
     func testAllowUsersMoveWithoutBlockMoves() {
@@ -94,7 +96,7 @@ final class AiAndRulesTests: XCTestCase {
             let board = ctx.settings.defaultBoard
             XCTAssertEqual(board.size, size.width * size.height)
             let pos = GamePosition(board: board)
-            let moved1 = pos.computerPly(placedPiece: PlacedPiece(piece: .n2, square: board.toSquare(x: 0, y: size.height - 1)))
+            let moved1 = pos.computerPly(placedPiece: PlacedPiece(piece: .n2, square: board.toSquare(x: size.width - 1, y: size.height - 1)))
             XCTAssertEqual(moved1.position.freeCount(), size.size - 1)
             let moved2 = moved1.position.userPly(plyEnum: .left)
             XCTAssertTrue(moved2.ply.isNotEmpty)

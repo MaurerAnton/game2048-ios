@@ -80,9 +80,17 @@ public final class AiPlayer {
 
     public func calcNextPlyAsync(position: GamePosition) async -> AiResult {
         let snapshot = position.copy()
-        return await Task.detached(priority: .userInitiated) { [self] in
+        let computed = await Task.detached(priority: .userInitiated) { [self] in
             self.calcNextPly(position: snapshot)
         }.value
+        return AiResult(
+            plyEnum: computed.plyEnum,
+            referencePosition: computed.referencePosition,
+            maxPosition: computed.maxPosition,
+            note: computed.note,
+            initialPosition: position,
+            takenMillis: computed.takenMillis
+        )
     }
 
     private func calcNextPlyUnlocked(position: GamePosition) -> AiResult {
@@ -97,7 +105,14 @@ public final class AiPlayer {
         let result: AiResult
         switch algorithm {
         case .random:
-            result = AiResult(plyAndPosition: PlyAndPosition.allowedRandomPly(position: position))
+            let allowed = PlyAndPosition.allowedRandomPly(position: position)
+            result = AiResult(
+                plyEnum: allowed.ply.plyEnum,
+                referencePosition: allowed.position,
+                maxPosition: allowed.position,
+                note: nil,
+                initialPosition: position
+            )
         case .maxScoreOfOneMove:
             result = moveWithMaxScore(position: position)
         case .maxEmptyBlocksOfNMoves:

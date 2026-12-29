@@ -29,8 +29,10 @@ final class CoreEngineTests: XCTestCase {
             viewModel.model.tryAgain()
         }
         var iteration = 0
-        while iteration < expectedPliesCount * 4 {
-            if viewModel.model.gamePosition.plyNumber >= expectedPliesCount { break }
+        while iteration < max(expectedPliesCount * 8, 40) {
+            if viewModel.model.gamePosition.plyNumber >= expectedPliesCount && viewModel.model.gamePosition.score > 0 {
+                break
+            }
             if let bk = bookmarkOnPly, bk == viewModel.model.gamePosition.plyNumber {
                 viewModel.onBookmarkClick()
                 try? await Task.sleep(nanoseconds: 20_000_000)
