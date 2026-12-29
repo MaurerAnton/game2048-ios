@@ -19,6 +19,7 @@ final class CoreEngineTests: XCTestCase {
         return GameContext(storage: InMemoryStorage(), settings: settings)
     }
 
+    @MainActor
     private func generateGame(
         viewModel: Game2048ViewModel,
         expectedPliesCount: Int,
