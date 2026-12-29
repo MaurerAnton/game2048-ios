@@ -170,6 +170,7 @@ final class SettingsThemeAndLayoutTests: XCTestCase {
         XCTAssertNil(storage2.getOrNull("alpha"))
     }
 
+    @MainActor
     func testAppBarButtonsForPlayAiPlayAndWatchModes() {
         let ctx = GameContext(storage: InMemoryStorage(), settings: .default)
         let vm = Game2048ViewModel(context: ctx)
