@@ -1,9 +1,11 @@
-.DS_Store
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.swiftpm/
 .build/
-.build-test/
 DerivedData/
 build-ios/
-build-test/
-*.xcodeproj/xcuserdata/
-*.xcuserstate
 __pycache__/
+*.pyc

@@ -1,0 +1,24 @@
+{
+  "name": "2048 Open Fun",
+  "short_name": "2048",
+  "description": "Open-source 2048 puzzle game with 5 AI algorithms, Watch/Replay, Bookmarks, Undo/Redo, and JSON sharing.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FDF7F0",
+  "theme_color": "#B9AEA0",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
